@@ -1,4 +1,4 @@
-# Drumforge MIDI Arranger
+# Drumforge 1.9.1
 
 A standalone, browser-based drum arrangement and MIDI generator. It has no install step, server, or external dependencies.
 
@@ -6,10 +6,26 @@ A standalone, browser-based drum arrangement and MIDI generator. It has no insta
 
 Open index.html in Chrome, Edge, Firefox, or Safari. The current arrangement autosaves in that browser's local storage. Use **Save project** or **Save editable project (.json)** to keep a portable copy.
 
-## What it does
+## Studio and Arranger
+
+[Studio](studio/Drumforge-1.9.1.html) includes Astropolaris Live Room, drummer identity, expression, playability checks, A/B takes, song composition, a pattern library, MIDI analysis and kit calibration. See the [Studio guide](studio/README.md) for examples and controls.
+
+[Arranger](index.html#arranger) keeps the original song forms, grooves, guide tracks, personas and mixed meters. Open Studio from the top bar. Screens narrower than 760 CSS pixels start in Studio. Choose **Setup → Arranger** to switch back on a phone.
+
+### Take a 4/4 arrangement into Studio
+
+1. In Arranger, choose **Save project**. Keep this JSON for editing the original arrangement.
+2. In Studio, save any current work, then choose **Open project JSON** in Setup. Select the Arranger file.
+3. Select a section and choose **Unlock section** before reviewing a Live Room take.
+
+Studio imports a separate performance copy of a version 4 Arranger file. It renders the notes, timing, guide influence and manual edits with the Arranger engine. The original personas and guide track remain editable in Arranger. Studio uses its own section types and closest available style for future regeneration. Studio JSON reopens in Studio only. Each editor keeps its own draft.
+
+Studio supports 4/4, 40–240 BPM, up to 64 sections and up to 64 bars per section. Use Arranger for other meters.
+
+## Arranger features
 
 - Offers 27 song-form presets and keeps song structure separate from the groove style, so forms and grooves can be mixed freely.
-- Includes 29 groove styles across rock, funk and soul, R&B, jazz, blues, country, Latin, electronic, hip-hop, and metal.
+- Includes 28 groove styles across rock, funk and soul, R&B, jazz, blues, country, Latin, electronic, hip-hop, and metal.
 - Provides a searchable preset library with filters for song forms, groove styles, drummer personas, fills, artist references, and personal presets. Preview a four-bar groove or fill before applying it.
 - Offers five selectable tom and snare fill palettes plus an automatic mode that varies fills across the arrangement.
 - Saves reusable song and artist references, including arrangement sections and manual step edits, in a device-level library. Import or export the personal library as JSON.
@@ -44,6 +60,12 @@ Bundled song-form data lives in `drumforge-presets.js`, separate from the arrang
 | High tom | 50 |
 | Ride | 51 |
 
-## Regression checks
+## Build and test
+
+The generated Studio HTML is checked in and works offline. Edit the modules under `studio/src` and run `npm run build` to refresh it. The build also embeds the shared `drumforge-core.js`.
+
+Run `npm test` to rebuild, test the transfer between editors and run the Studio regression suites. Browser checks are optional and use Playwright. Run `npm install --no-save --package-lock=false playwright`, `npx playwright install chromium webkit` and `npm run test:browser` from the repository root.
+
+### Arranger regression checks
 
 Run `npm test` to check MIDI headers, tempo and meter metadata, channel 10 drum notes, section markers, exact bar lengths in simple and mixed meters, guide-track follow/answer timing, MIDI format-1 parsing with running status and PPQ scaling, per-bar velocity edits and MIDI output, grouped backbeats, phrase motif development, repeat variation, transition fills, fill-intensity response, drummer profiles, and every instrument pitch in each map.

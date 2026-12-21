@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111313">
-  <title>Drumforge — MIDI Arranger</title>
+  <script>
+    if (location.hash !== "#arranger" && matchMedia("(max-width: 759px)").matches) {
+      location.replace("studio/Drumforge-1.9.1.html");
+    }
+  </script>
+  <title>Drumforge 1.9.1 — MIDI Arranger</title>
   <style>
     :root {
       color-scheme: dark;
@@ -290,11 +295,11 @@
         <div class="session-name" id="railTitle">Midnight Run</div>
         <div class="session-meta"><span class="session-dot"></span><span id="railBars">64 bars</span> · 4/4</div>
       </div>
-      <div class="rail-footer">DRUMFORGE STUDIO<br>V1.0 · LOCAL SESSION</div>
+      <div class="rail-footer">DRUMFORGE STUDIO<br>V1.9.1 · LOCAL SESSION</div>
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="crumb">Studio <span style="color:#49514c">/</span> <strong>Arrangement</strong></div>
+        <a class="crumb" href="studio/Drumforge-1.9.1.html" title="Save your 4/4 project JSON and open it in Studio to work on a copy"><strong>Studio 1.9.1 ↗</strong> · Mobile &amp; Live Room</a>
         <div class="top-actions">
           <div class="top-status" id="saveStatus">All changes saved locally</div>
           <button class="button ghost" type="button" id="playButton">▶&nbsp; Preview</button>
@@ -305,7 +310,7 @@
               <button type="button" data-export="song">Download full song MIDI</button>
               <button type="button" data-export="section">Download selected section</button>
               <button type="button" data-export="zip">Download MIDI pack (.zip)</button>
-              <button type="button" data-export="json">Save editable project (.json)</button>
+              <button type="button" data-export="json">Save project (.json) · 4/4 opens in Studio</button>
             </div>
           </div>
         </div>
@@ -1110,6 +1115,7 @@
       return personas.length?personas:[{id:"p-project",name:"Project Virtuoso",style:fallbackStyle,feel:fallbackFeel,virtuoso:true}];
     }
     function loadProjectObject(obj, silent) {
+      if(obj && obj.cfg && Array.isArray(obj.sections))throw new Error("Open this project in Studio to preserve its performance data.");
       if(!obj||!Array.isArray(obj.sections)||!obj.sections.length)throw new Error("This file does not contain a valid arrangement.");
       const loadedMeter=core.getMeter(obj.meter);
       const loadedGenre=styles.some(function(style){return style.key===obj.genre;})?obj.genre:"grunge";
