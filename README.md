@@ -1,4 +1,4 @@
-# Drumforge 1.9.1
+# Drumforge 2.0.0
 
 A standalone, browser-based drum arrangement and MIDI generator. It has no install step, server, or external dependencies.
 
@@ -6,9 +6,15 @@ A standalone, browser-based drum arrangement and MIDI generator. It has no insta
 
 Open index.html in Chrome, Edge, Firefox, or Safari. The current arrangement autosaves in that browser's local storage. Use **Save project** or **Save editable project (.json)** to keep a portable copy.
 
+## Studio 2.0
+
+Open [Studio 2.0](studio/Drumforge-2.0.0.html) for the draggable timeline, piano roll, velocity and timing controls, 16 bar patterns, album drummer and Ableton ZIP export. The original [1.9.1 build](studio/Drumforge-1.9.1.html) remains available to retrieve local drafts. Save a project JSON there before switching files.
+
+Try the 64-bar Las Mareas performance with [Open Kit](studio/examples/Las-Mareas-open-Ableton.zip) or [Tight Kit](studio/examples/Las-Mareas-tight-Ableton.zip). Each includes a full song, aligned MIDI parts, clips, an editable project and a Kontakt calibration checklist. The assignments follow the NI manual. Confirm them with your loaded instrument.
+
 ## Studio and Arranger
 
-[Studio](studio/Drumforge-1.9.1.html) includes Astropolaris Live Room, drummer identity, expression, playability checks, A/B takes, song composition, a pattern library, MIDI analysis and kit calibration. See the [Studio guide](studio/README.md) for examples and controls.
+[Studio](studio/Drumforge-2.0.0.html) includes Astropolaris Live Room, drummer identity, expression, playability checks, A/B takes, song composition, a pattern library, MIDI analysis and kit calibration. See the [Studio guide](studio/README.md) for examples and controls.
 
 [Arranger](index.html#arranger) keeps the original song forms, grooves, guide tracks, personas and mixed meters. Open Studio from the top bar. Screens narrower than 760 CSS pixels start in Studio. Choose **Setup → Arranger** to switch back on a phone.
 

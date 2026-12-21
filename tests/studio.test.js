@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const core = require('../drumforge-core.js');
 require('../drumforge-presets.js');
 
-const html = fs.readFileSync('studio/Drumforge-1.9.1.html', 'utf8');
+const html = fs.readFileSync('studio/Drumforge-2.0.0.html', 'utf8');
 const context = vm.createContext({TextEncoder, TextDecoder});
 vm.runInContext(html.split('<script>')[1].split('</script>')[0], context);
 const studio = context.Engine;
@@ -52,4 +52,62 @@ test('rejects mixed meters without changing the arrangement', () => {
 
 test('rejects sections beyond Studio limits before rendering', () => {
   assert.throws(() => studio.importArrangement({...project, sections:[{bars:65}]}), /64 bars/);
+});
+
+test('NI factory maps route each articulation through MIDI and back', () => {
+  const {factory}=studio.production;
+  for (const mapping of ['open','tight']) {
+    const cfg={mapping,maps:factory,bpm:110,channel:0};
+    const notes=factory[mapping];
+    assert.equal(new Set(Object.values(notes)).size,27);
+    assert.deepEqual(Object.values(notes),[36,38,39,40,37,42,80,44,51,49,47,45,41,66,68,76,77,78,53,52,48,81,83,84,86,60,mapping==='open'?82:101]);
+    const events=Object.keys(notes).map((id,i)=>{
+      const art=studio.expression.arts[id];
+      return {voice:art?art[0]:id,art:art?id:undefined,bar:i,tick:0,velocity:90,offset:0};
+    });
+    const bytes=studio.midi([{type:'Verse',bars:events.length,events}],cfg);
+    const parsed=studio.parseSMF(bytes);
+    assert.deepEqual(Array.from(parsed.notes,h=>h.note),Object.values(notes));
+    assert.ok(studio.production.factoryActive(cfg));
+    assert.equal(studio.production.factoryActive({...cfg,maps:{}}),false);
+  }
+});
+
+test('all factory patterns preserve protected positions and leave other bars intact',()=>{
+  const {pattern,grooves,fills}=studio.production;
+  const s=studio.makeSection('Verse',2,1);
+  s.events=[{voice:'kick',bar:0,tick:0,velocity:84,offset:2},{voice:'ride',bar:1,tick:0,velocity:90,offset:3}];
+  s.locks=['kick'];
+  studio.edit(s,'snare',0,2880);
+  for(const title of [...Object.keys(grooves),...Object.keys(fills)]){
+    const copy=pattern(s,0,title);
+    assert.ok(copy.events.length>2);
+    assert.ok(s.events.every(n=>copy.events.includes(n)));
+    assert.ok(!copy.events.some(n=>n.tick===2880&&studio.family(n.voice)==='snare'));
+    assert.equal(s.events.length,2);
+    assert.throws(()=>pattern({...s,frozen:true},0,title),/Unlock/);
+  }
+});
+
+test('Ableton parts reconstruct every full-song note across section boundaries',()=>{
+  const p=studio.importArrangement(project);
+  const s=studio.makeSection('Chorus',1,2);
+  s.events=[{voice:'snare',bar:0,tick:0,velocity:110,stroke:'drag',offset:-8},
+    {voice:'crash',bar:0,tick:0,velocity:120,offset:-3}];
+  p.sections.push(s);
+  const {result,report}=studio.production.files(p);
+  const get=name=>result.find(f=>f.name===name).data;
+  const full=studio.parseSMF(get('Full Song.mid'));
+  const rows=file=>Array.from(file.notes,h=>[h.t,h.duration,h.note,h.velocity,h.ch].join('/'));
+  const parts=result.filter(f=>f.name.startsWith('Parts/')).flatMap(f=>{
+    const track=studio.parseSMF(f.data);
+    assert.deepEqual(track.ends,full.ends);
+    assert.equal(track.ppq,960);
+    assert.equal(track.markers.length,2);
+    return rows(track);
+  });
+  assert.equal(report.notes,full.notes.length);
+  assert.deepEqual(Array.from(parts).sort(),rows(full).sort());
+  const saved=JSON.parse(new TextDecoder().decode(get('Project.json')));
+  assert.deepEqual(studio.midi(saved.sections,saved.cfg),get('Full Song.mid'));
 });

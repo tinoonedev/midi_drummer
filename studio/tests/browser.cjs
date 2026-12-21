@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
   const page=await browser.newPage(),errors=[];
   page.on("dialog", async d=>d.accept());
   page.on('pageerror',err=>errors.push(err.message));
-  await page.goto(pathToFileURL('Drumforge-1.9.1.html').href);
+  await page.goto(pathToFileURL('Drumforge-2.0.0.html').href);
   const first=page.locator('[aria-label^="Kick step 1 "]');
   await first.click();
   const after=await first.getAttribute('aria-pressed');

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('Drumforge-1.9.1.html','utf8');
+const html=fs.readFileSync('Drumforge-2.0.0.html','utf8');
 const ids=new Set([...html.matchAll(/ id="([^"]+)"/g)].map(x=>x[1]));
 class Control{
  constructor(){this.style={setProperty(){}};this.classList={add(){},remove(){}};this.dataset={};this.children=[];this.value=''}

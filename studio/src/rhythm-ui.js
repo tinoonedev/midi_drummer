@@ -35,14 +35,15 @@ function kitLabel(cfg){
   return ({gm:'General MIDI',abbey:'Abbey Road legacy',open:'Open Kit',tight:'Tight Kit'})[cfg.mapping];
 }
 function mapMessage(cfg){
-  return cfg.mapping==='gm'?'General MIDI drum notes.':kitLabel(cfg)+' · '+Object.keys(cfg.maps?.[cfg.mapping]||{}).length+' custom assignments. Check these notes in Kontakt.';
+  if(E.production.factoryActive(cfg))return kitLabel(cfg)+' · NI factory map. Check your Kontakt preset.';
+  return cfg.mapping==='gm'?'General MIDI drum notes.':kitLabel(cfg)+' · '+Object.keys(cfg.maps?.[cfg.mapping]||{}).length+' custom assignments. Use Kit map for NI defaults.';
 }
 const extraNotes=Object.entries(E.expression.arts).map(([id,a])=>({id,label:a[1],abbey:null}));
 function drawMap(){
   const target=cfg.mapping;
   const editable=['open','tight'].includes(target);
   $('assignments').replaceChildren();
-  $('saveMap').disabled=!editable;
+  $('factoryMap').disabled=$('saveMap').disabled=!editable;
   $('mapStatus').textContent=editable?'Edit MIDI numbers for this project. Empty fields use the candidate note.':'Choose Open Kit or Tight Kit under Drum mapping to edit its notes.';
   if(!editable)return;
   for(const v of [...E.voices,...extraNotes]){
@@ -83,11 +84,5 @@ function validMaps(m){
 }
 $('probe').onclick=()=>{
   const target={channel:0,bpm:90,mapping:cfg.mapping==='gm'?'abbey':cfg.mapping,maps:cfg.maps};
-  const clips=E.probe().map((s,i)=>({...s,type:E.voices[i].label+' '+E.noteFor(E.voices[i],target)}));
-  for(const [art,[voice,label]] of Object.entries(E.expression.arts)){
-    if(!E.expression.mapped(target,art))continue;
-    clips.push({type:label+' '+cfg.maps[target.mapping][art],bars:1,
-      events:clips[0].events.map(n=>({...n,voice,art}))});
-  }
-  download(E.midi(clips,target),'Abbey-70s-candidate-check.mid','audio/midi');
+  download(E.production.testMidi(target),'Abbey-70s-'+target.mapping+'-check.mid','audio/midi');
 };

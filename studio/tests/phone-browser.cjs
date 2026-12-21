@@ -10,8 +10,8 @@ const assert=require('node:assert/strict');
     const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(pathToFileURL(width < 760 ? '../index.html' : 'Drumforge-1.9.1.html').href);
-    await page.waitForURL('**/Drumforge-1.9.1.html');
+    await page.goto(pathToFileURL(width < 760 ? '../index.html' : 'Drumforge-2.0.0.html').href);
+    await page.waitForURL('**/Drumforge-2.0.0.html');
     for(const [key,selector] of Object.entries({Song:'.arranger',Files:'#shelf',Setup:'#generate',Feel:'#liveTry',Grid:'#grid'})){
      await page.tap('#tab'+key);
      await page.locator(selector).waitFor({state:'visible'});

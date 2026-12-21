@@ -1,6 +1,19 @@
-# Drumforge 1.9.1 development build
+# Drumforge 2.0.0 development build
 
-Open Drumforge-1.9.1.html locally in a modern desktop browser. Keep the original file and export your old library ZIP first. Browser storage may differ by file or location. To bring in an older song, extract its Project.json, open it using Open project JSON, and save a new version. Old and borrowed sections start locked to preserve their events. Bulk ZIP import is pending.
+Open Drumforge-2.0.0.html locally in a modern desktop browser. Keep the original file and export your old library ZIP first. Browser storage may differ by file or location. To bring in an older song, extract its Project.json, open it using Open project JSON, and save a new version. Old and borrowed sections start locked to preserve their events. Bulk ZIP import is pending.
+
+## Studio 2.0 workflow
+
+1. Drag a timeline block to reorder it or select **Duplicate** to copy the selected section with its edits. **Section settings** exposes the length, energy, fill and ordering controls on desktop. On phones these controls remain in Arrange.
+2. Select a bar. Preview one of eight grooves or eight fills. **Apply to bar** replaces the groove or just the hand strokes on beats three and four for a fill. Manual edits, rests and locked parts survive. Regenerating an unlocked bar can replace a pattern. Lock the section to keep it.
+3. Choose **Piano roll**. Click a lane to draw at the nearest subdivision. Select a note to edit it with the sliders, drag vertically for velocity or horizontally for timing, or delete it. Positive timing plays later. The guide stays on the original tick. Manual edits use the same undo history as the step grid.
+4. For Abbey Road, choose Open Kit or Tight Kit in Setup, then **Kit map → Use NI factory assignments**. On phones use Library → Abbey Road. This opt-in step preserves older routing. Each preset maps 27 voices and articulations from the Native Instruments *Abbey Road 70s Drummer* manual, §§6.1–6.2, pp. 43–49. Both use low tom 41 and full-open hat 80. Note 46 follows the controller. Open adds half-open kick 82 and Tight adds towel snare 101. Blank optional assignments fall back to the base voice. The presets cover Studio voices only. Audition the [Open](probes/Abbey-70s-open-check.mid) or [Tight](probes/Abbey-70s-tight-check.mid) test at 90 BPM on channel 1 before tracking. Each bar plays one assignment at velocities 35, 65, 95 and 120. Custom Kontakt presets may differ.
+5. Save versions of your songs in **Song & groove library**. Under **Song & album drummer**, set the player, expand **Album drummer**, select songs and save a named album. Recall restores the selected song IDs and player settings from local browser storage. **Review album** renders copies of the latest saved versions, preserving protected parts. Check the warnings, then export a ZIP containing the player and a production folder per song. Unsaved edits are excluded. Repeated processing of an already shaped song may change it again.
+6. **Ableton ZIP** exports the current working song. Set Live to the project tempo in 4/4. Put Full Song.mid at 1.1.1 or align the nonempty Parts files on separate MIDI tracks at 1.1.1. Route them to your drum instrument. Clips are independent section files and may clamp early strokes at the start. Arrangement.csv lists section starts. Room.csv is a manual mixing guide. Quality.json reports merged notes, articulation fallbacks, playability and workload. Each Open or Tight package includes the actual project map as a calibration probe and checklist. The ZIP contains MIDI and project data only.
+
+### Reference performance
+
+The [Open](examples/Las-Mareas-open-Ableton.zip) and [Tight](examples/Las-Mareas-tight-Ableton.zip) packages use Piedra’s B take at 110 BPM. Run `node examples/production.cjs` from this directory after building to regenerate both with Node and unzip. It verifies 64 bars, 10 markers, aligned parts, no merged notes, no unmapped articulations and no playability warnings. These checks cannot evaluate the sound of your Kontakt instrument.
 
 ## 1.9.1 · Mobile and Live Room
 
@@ -81,7 +94,7 @@ Open examples/Ashfall.json via Open project JSON, or import examples/Ashfall.mid
 - Select 1/8, 1/8 triplet, 1/16, 1/16 triplet or 1/32. The grid displays existing intermediate hits alongside the selected division. Columns with dots have equal visual width to other columns, but the tick positions determine playback.
 - Choose Flam or Drag and click a snare or tom cell. A letter marks the main stroke. Remove grace leaves the main note. Toggle hit removes the complete stroke. Starting an ornament at the very beginning delays its main stroke to fit the grace notes. The hit counter counts authored main hits.
 - Apply grid to hats replaces existing hat passages in the selected section with closed hats on the chosen subdivision. It preserves protected positions. This is a rhythm sketch tool. It does not check limb speed. Try triplet eighths at 100 BPM first. Undo returns the original. Reset hat rule clears the subdivision choice for future generation.
-- Choose Open or Tight from Drum mapping and expand MIDI assignments. Both start with the same unverified 13 notes. Enter any tested corrections and apply before downloading the probe. Corrections are saved separately in the project. Changing the grid does not affect mappings.
+- Choose Open or Tight from Drum mapping and expand MIDI assignments. Both retain the original 13-note fallback until you apply the NI factory assignments or enter custom notes. Enter any tested corrections and apply before downloading the probe. Corrections are saved separately in the project. Changing the grid does not affect mappings.
 - The 1.2 project format is version 3. Use a fresh copy for editing. Projects from 1.1 can be opened as JSON. Do not rely on older builds to read new projects.
 
 ## 1.3 MIDI importer and groove analyser

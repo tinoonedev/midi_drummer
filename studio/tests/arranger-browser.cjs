@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
     const [file] = await Promise.all([
       page.waitForEvent('download'), page.click('[data-export="json"]')
     ]);
-    await page.click('a[href*="Drumforge-1.9.1"]');
+    await page.click('a[href*="Drumforge-2.0.0"]');
     await page.setInputFiles('#load', await file.path());
     await page.locator('#toast').filter({hasText:'Arranger copy loaded'}).waitFor({timeout:5000});
     assert.equal(await page.inputValue('#songTitle'), 'Midnight Run');

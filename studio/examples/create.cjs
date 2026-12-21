@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm');
 const context=vm.createContext({TextEncoder});
-vm.runInContext(fs.readFileSync('Drumforge-1.9.1.html','utf8').split('<script>')[1].split('</script>')[0],context);
+vm.runInContext(fs.readFileSync('Drumforge-2.0.0.html','utf8').split('<script>')[1].split('</script>')[0],context);
 const E=context.Engine;
 const cfg={maps:{},genre:'grunge',bpm:100,seed:2201,mapping:'open',channel:0,human:68,variation:35,fill:35,swing:0};
 const s=E.makeSection('Verse',8,1);

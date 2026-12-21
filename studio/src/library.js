@@ -12,6 +12,7 @@ function listPatterns(){
 const p=chosen();$('patterns').replaceChildren(...(p?labels(p).map((l,i)=>option(i,l+' · '+p.sections[i].bars+' bars')):[option('','No patterns')]));
 for(const id of ['recall','insert','clip'])$(id).disabled=!p}
 function listSongs(){
+listAlbum();
 const q=$('findSong').value.toLowerCase().trim().split(/\s+/);
 const items=library.flatMap((p,i)=>q.every(w=>(caption(p)+' '+p.meta.notes).toLowerCase().includes(w))?[option(i,caption(p))]:[]);
 $('versions').replaceChildren(...(items.length?items:[option('','No saved matches')]));listPatterns();$('backup').disabled=!library.length}

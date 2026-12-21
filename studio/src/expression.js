@@ -8,7 +8,7 @@ const expression=(()=>{
     rideEdge:['ride','Ride edge','E'],crashTip:['crash','Crash tip','t'],
     centerL:['snare','Centre left','L'],centerR:['snare','Centre right','R'],
     softL:['ghost','Soft left','L'],softR:['ghost','Soft right','R'],
-    kickOpen:['kick','Open kick','O']
+    kickOpen:['kick','Open kick','O'],kickHalf:['kick','Half-open kick','H'],towel:['snare','Towel snare','T']
   };
   const handFor=art=>({centerL:'LH',centerR:'RH',softL:'LH',softR:'RH'})[art];
   const artFor=n=>arts[n.art]?.[0]===n.voice?n.art:undefined;

@@ -1,6 +1,6 @@
-function midi(sections,cfg){const total=sections.reduce((sum,s)=>sum+s.bars,0)*3840;const ppq=960,bpm=cfg.bpm,ev=[],enc=new TextEncoder(),meta=(tick,type,data)=>ev.push({tick,priority:0,bytes:[255,type,...vlq(data.length),...data]});let us=Math.round(60000000/bpm);meta(0,81,[(us>>16)&255,(us>>8)&255,us&255]);meta(0,88,[4,2,24,8]);meta(0,3,[...enc.encode('Drumforge')]);let bar=0;for(const s of sections){meta(bar*4*ppq,6,[...enc.encode(s.type)]);bar+=s.bars}
+function midi(sections,cfg,sequence=schedule(sections,cfg)){const total=sections.reduce((sum,s)=>sum+s.bars,0)*3840;const ppq=960,bpm=cfg.bpm,ev=[],enc=new TextEncoder(),meta=(tick,type,data)=>ev.push({tick,priority:0,bytes:[255,type,...vlq(data.length),...data]});let us=Math.round(60000000/bpm);meta(0,81,[(us>>16)&255,(us>>8)&255,us&255]);meta(0,88,[4,2,24,8]);meta(0,3,[...enc.encode('Drumforge')]);let bar=0;for(const s of sections){meta(bar*4*ppq,6,[...enc.encode(s.type)]);bar+=s.bars}
 const ch=+cfg.channel;
-for(const h of schedule(sections,cfg)){
+for(const h of sequence){
   ev.push({tick:h.tick,priority:2,bytes:[144+ch,h.note,h.velocity]},
           {tick:h.end,priority:1,bytes:[128+ch,h.note,0]});
 }
